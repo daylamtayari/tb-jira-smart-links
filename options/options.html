@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Atlassian Smart Links — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Atlassian Smart Links</h1>
+    <p class="lead">
+      Paste a Jira or Confluence link while composing an HTML message and get an offer to turn it
+      into <a href="#" class="sample">PROJ-123: Issue title</a>.
+    </p>
+
+    <section>
+      <h2>Behaviour</h2>
+      <fieldset class="modes">
+        <label><input type="radio" name="mode" value="ask"> Offer to convert (inline chip — <kbd>Tab</kbd> converts, <kbd>Esc</kbd> dismisses)</label>
+        <label><input type="radio" name="mode" value="auto"> Convert automatically (<kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the URL)</label>
+        <label><input type="radio" name="mode" value="off"> Off</label>
+      </fieldset>
+
+      <div class="grid">
+        <label for="jiraFormat">Jira link text</label>
+        <div>
+          <input id="jiraFormat" type="text" spellcheck="false">
+          <div class="help">Placeholders: <code>{key}</code> <code>{summary}</code> <code>{status}</code> <code>{type}</code></div>
+        </div>
+        <label for="confluenceFormat">Confluence link text</label>
+        <div>
+          <input id="confluenceFormat" type="text" spellcheck="false">
+          <div class="help">Placeholders: <code>{title}</code> <code>{space}</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sites &amp; credentials</h2>
+      <p class="help">
+        Add each Atlassian site you want links converted for, e.g. <code>example.atlassian.net</code>.
+        Your token is only ever sent to sites listed here, and only over HTTPS. Create a classic API token at
+        <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener">id.atlassian.com → Security → API tokens</a>
+        (use “Create API token”, not the scoped variant). The same account and token can be used for several
+        Cloud sites. Self-hosted Jira/Confluence Data Center sites use a Personal Access Token.
+      </p>
+      <div id="sites"></div>
+      <div class="row">
+        <button type="button" id="addCloud">+ Atlassian Cloud site</button>
+        <button type="button" id="addServer">+ Data Center / Server site</button>
+      </div>
+    </section>
+
+    <div class="savebar">
+      <button type="button" id="save" class="primary">Save</button>
+      <span id="status" role="status"></span>
+    </div>
+
+    <p class="help footnote">
+      Credentials are stored in your Thunderbird profile (unencrypted local extension storage) and are only
+      ever sent to the matching site over the configured URL.
+    </p>
+  </main>
+
+  <template id="siteTemplate">
+    <div class="site">
+      <div class="site-head">
+        <select class="type">
+          <option value="cloud">Atlassian Cloud</option>
+          <option value="server">Data Center / Server</option>
+        </select>
+        <label class="inline"><input type="checkbox" class="enabled"> Enabled</label>
+        <button type="button" class="remove link">Remove</button>
+      </div>
+      <div class="grid">
+        <label class="cloud-only">Site host</label>
+        <div class="cloud-only">
+          <input class="host" type="text" placeholder="example.atlassian.net" spellcheck="false">
+        </div>
+        <label class="server-only">Base URL</label>
+        <div class="server-only">
+          <input class="baseUrl" type="url" placeholder="https://jira.example.com" spellcheck="false">
+          <div class="help">HTTPS only. Include any context path, e.g. <code>https://example.com/confluence</code>. Add Jira and Confluence separately if they live on different URLs.</div>
+        </div>
+        <label class="cloud-only">Email</label>
+        <div class="cloud-only"><input class="email" type="email" autocomplete="off" spellcheck="false"></div>
+        <label class="token-label">API token</label>
+        <div class="token-row">
+          <input class="token" type="password" autocomplete="off" spellcheck="false">
+          <button type="button" class="reveal link">Show</button>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="test">Test connection</button>
+        <span class="test-result"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="../lib/urls.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/atlassian.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

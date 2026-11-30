@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Atlassian Smart Links",
+  "version": "1.0.0",
+  "description": "Turn pasted Jira and Confluence links into smart links like “PROJ-123: Issue title” while composing.",
+  "author": "Daylam Tayari",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "atlassian-smart-links@dtayari",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["authenticationInfo"] }
+    }
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "64": "icons/icon.svg"
+  },
+  "permissions": ["compose", "scripting", "storage"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "scripts": ["lib/urls.js", "lib/settings.js", "lib/atlassian.js", "background.js"]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "compose_action": {
+    "default_title": "Convert Jira/Confluence links in your message (quoted text is skipped)",
+    "default_label": "Smart links",
+    "default_icon": "icons/icon.svg"
+  }
+}

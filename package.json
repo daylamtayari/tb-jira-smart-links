@@ -1,0 +1,14 @@
+{
+  "name": "atlassian-smart-links",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thunderbird add-on: turn pasted Jira/Confluence links into smart links",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "web-ext lint --ignore-files tests \"tests/**\" package.json package-lock.json DEV.md \"dist/**\" \"node_modules/**\"",
+    "build": "web-ext build --overwrite-dest --artifacts-dir dist --filename \"tb-jira-smart-links-{version}.xpi\" --ignore-files tests \"tests/**\" package.json package-lock.json DEV.md \"dist/**\" \"node_modules/**\""
+  },
+  "devDependencies": {
+    "web-ext": "10.8.0"
+  }
+}

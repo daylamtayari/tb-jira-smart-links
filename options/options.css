@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1f1f1f;
+  --muted: #5f6368;
+  --bg: #fff;
+  --card: #f8f9fa;
+  --border: #dadce0;
+  --accent: #0b57d0;
+  --ok: #146c2e;
+  --err: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e3e3e3;
+    --muted: #a8abaf;
+    --bg: #1f1f1f;
+    --card: #2b2c2f;
+    --border: #444746;
+    --accent: #a8c7fa;
+    --ok: #6dd58c;
+    --err: #f2b8b5;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+a { color: var(--accent); }
+.lead { color: var(--muted); margin-top: 0; }
+section { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 16px 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+.grid { display: grid; grid-template-columns: 140px 1fr; gap: 8px 12px; align-items: start; }
+.grid > label { padding-top: 6px; color: var(--muted); }
+input[type="text"], input[type="email"], input[type="url"], input[type="password"], select {
+  font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px;
+}
+.grid input { width: 100%; box-sizing: border-box; }
+.token-row { display: flex; gap: 6px; }
+.help { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.footnote { margin-top: 24px; }
+code, kbd { font-size: 12px; }
+kbd { border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
+button {
+  font: inherit; color: var(--accent); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; cursor: pointer;
+}
+button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+button.link { border: 0; padding: 5px 6px; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.site { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.site-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.site-head .remove { margin-left: auto; }
+.inline { display: flex; gap: 4px; align-items: center; }
+.site.cloud .server-only, .site.server .cloud-only { display: none; }
+.ok { color: var(--ok); }
+.err { color: var(--err); }
+.savebar { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; }

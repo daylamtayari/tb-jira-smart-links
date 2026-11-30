@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: "Install Dependencies"
+        run: npm ci
+      - name: "Verify Versions Match"
+        run: |
+          manifest="$(node -p 'require("./manifest.json").version')"
+          package="$(node -p 'require("./package.json").version')"
+          if [ "${manifest}" != "${package}" ]; then
+            echo "::error::manifest.json version ${manifest} does not match package.json version ${package}"
+            exit 1
+          fi
+      - name: "Test"
+        run: npm test
+      - name: "Lint"
+        run: npm run lint
+      - name: "Build XPI"
+        run: npm run build
+      - name: "Upload Artifact"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tb-jira-smart-links
+          path: dist/*.xpi
+          if-no-files-found: error
+          retention-days: 7

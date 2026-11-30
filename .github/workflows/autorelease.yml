@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: "Build and Release"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: "Verify Tag Matches Manifest Version"
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./manifest.json").version')"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::Tag ${TAG} does not match manifest.json version ${version}"
+            exit 1
+          fi
+      - name: "Install Dependencies"
+        run: npm ci
+      - name: "Test"
+        run: npm test
+      - name: "Build XPI"
+        run: npm run build
+      - name: "Generate Checksums"
+        run: |
+          cd dist
+          sha256sum *.xpi > SHA256SUMS
+          md5sum *.xpi > MD5SUMS
+      - name: "Create Release"
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+        with:
+          files: ./dist/*
